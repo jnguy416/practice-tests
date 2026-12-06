@@ -93,7 +93,7 @@
   .meta .num { font-family: var(--font-mono); font-weight: 500; }
   .tag { text-transform: uppercase; letter-spacing: 0.06em; }
   .mode { margin-left: auto; font-weight: 500; color: var(--accent); }
-  .qt { font-weight: 500; margin: 0 0 12px; white-space: pre-wrap; }
+  .qt { font-weight: 500; margin: 0 0 12px; }
   code { font-family: var(--font-mono); font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
   .opts { display: grid; gap: 8px; }
   label.opt {
@@ -122,3 +122,21 @@
   .final h2 { margin: 0 0 6px; font-size: 1.25rem; }
   .final p { margin: 0 0 12px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .prog > i { transition: none; } }
+
+/* option letter and code block (moved out of inline styles) */
+.letter { font-family: var(--font-mono); font-weight: 500; margin-right: 6px; }
+pre.code {
+  font-family: var(--font-mono); font-size: 0.88em;
+  background: var(--code-bg); border-radius: 8px;
+  margin: 0 0 12px; padding: 10px 12px; white-space: pre; overflow-x: auto;
+}
+
+/* quiz setup row: question count, shuffle, start */
+.setup { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 12px; }
+.setup label { display: flex; gap: 8px; align-items: center; font-size: 0.92rem; }
+.setup input[type="number"] {
+  width: 5.5em; font: inherit; padding: 6px 8px; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.setup .of { color: var(--muted); font-size: 0.9rem; }
+.setup .shuf input { accent-color: var(--accent); width: 16px; height: 16px; }
