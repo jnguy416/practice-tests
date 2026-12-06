@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CMSC416 Practice Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>CMSC416 Practice Quiz</h1>
+    <p>44 questions covering the whole course. Some have one answer and some are select-all. A multi-select question is correct only when you pick exactly the right set. Click Check to see the answer and a short reason.</p>
+  </header>
+
+  <div class="bar">
+    <div class="stats" aria-live="polite">
+      <span>Answered <b id="sAns">0</b> / <b id="sTot">0</b></span>
+      <span>Correct <b id="sOk">0</b></span>
+      <span>Score <b id="sPct">0%</b></span>
+    </div>
+    <button id="resetBtn" type="button">Reset all</button>
+    <div class="prog"><i id="progBar"></i></div>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+  <div id="list"></div>
+  <div class="final" id="final" hidden>
+    <h2 id="finalTitle"></h2>
+    <p id="finalText"></p>
+    <button class="primary" type="button" id="retryBtn">Start over</button>
+  </div>
+</div>
+
+<script>
+const Q = [
+  // ---- Basics ----
+  {t:"Basics", q:"Which best describes the SPMD model?", o:[
+    "Single program, multiple data: every process runs the same code on different data",
+    "Single process, multiple devices",
+    "Several different programs run on one shared data set",
+    "One process runs all the code while others wait"], a:[0],
+    e:"SPMD means each process or thread runs the same program, but on different data (and possibly different parts of the code, depending on its rank)."},
+  {t:"Basics", q:"Which of the following describe WEAK scaling?", multi:true, o:[
+    "The problem size per process stays fixed",
+    "The total problem size grows with the number of processes",
+    "The total problem size stays fixed",
+    "The problem size per process shrinks as processes are added"], a:[0,1],
+    e:"Weak scaling: fixed work per process, so the total problem grows with p. Fixed total size with shrinking work per process is strong scaling."},
+  {t:"Basics", q:"A program takes 120 s on 1 process and 20 s on 8 processes. What is the parallel efficiency?", o:[
+    "0.85", "6.0", "0.75", "1.33"], a:[2],
+    e:"Speedup = 120/20 = 6. Efficiency = speedup / p = 6/8 = 0.75."},
+  {t:"Basics", q:"Only 90% of a program can be parallelized (f = 0.9). By Amdahl's law, what is the maximum speedup on any number of processes?", o:[
+    "9", "10", "0.9", "There is no limit"], a:[1],
+    e:"Speedup = 1 / ((1 − f) + f/p). As p goes to infinity this is 1/(1 − f) = 1/0.1 = 10."},
+
+  // ---- OpenMP ----
+  {t:"OpenMP", q:"Which statements about OpenMP are true?", multi:true, o:[
+    "It uses a fork-join model of parallelism",
+    "It is a shared-memory programming model",
+    "By itself it can parallelize a program across several nodes of a distributed-memory machine",
+    "You use compiler directives (#pragma) to mark parallel regions"], a:[0,1,3],
+    e:"OpenMP is fork-join, shared-memory and directive-based. On its own it only works within one node, so you need MPI to span nodes."},
+  {t:"OpenMP", q:"Which variables are private to each thread by default in an OpenMP parallel for?", multi:true, o:[
+    "The loop index variable",
+    "Variables declared inside the parallel block",
+    "Global variables",
+    "Data allocated on the heap"], a:[0,1],
+    e:"Most variables are shared by default (globals, heap, stack variables of the main thread). The exceptions are the loop index and variables declared inside the parallel block."},
+  {t:"OpenMP", q:"What is printed (any number of threads ≥ 2)?\n\nint val = 5;\n#pragma omp parallel for firstprivate(val)\nfor (int i = 0; i < 4; i++) { val = val + 1; }\nprintf(\"%d\\n\", val);", o:[
+    "9", "5", "6", "Undefined / garbage"], a:[1],
+    e:"firstprivate copies the value into each thread's private copy, but the private copies are discarded after the loop. The primary thread's val is still 5."},
+  {t:"OpenMP", q:"What is printed?\n\nint val = 10;\n#pragma omp parallel for reduction(+: val)\nfor (int i = 0; i < 5; i++) { val += i; }\nprintf(\"%d\\n\", val);", o:[
+    "10", "0", "20", "Undefined / garbage"], a:[2],
+    e:"The reduction combines the private partial sums with the original value: 10 + (0+1+2+3+4) = 20."},
+  {t:"OpenMP", q:"The iterations of a loop have very uneven costs (later iterations take much longer). Which schedule clause is the best fit?", o:[
+    "schedule(static)", "schedule(dynamic)", "default(none)", "private(i)"], a:[1],
+    e:"With dynamic scheduling, a thread that finishes takes the next chunk from a work queue, which balances uneven iteration costs."},
+
+  // ---- MPI ----
+  {t:"MPI", q:"Which must be true when a blocking MPI_Send returns in the sending process?", multi:true, o:[
+    "The matching MPI_Recv has been posted",
+    "The matching MPI_Recv has returned",
+    "The buffer specified in the sending process can be reused",
+    "The buffer in the receiving process contains the data"], a:[2],
+    e:"Only the sender's own buffer is guaranteed to be reusable. The message may be buffered, so nothing is promised about the receiver."},
+  {t:"MPI", q:"Which must be true when MPI_Isend returns?", multi:true, o:[
+    "The matching receive has been posted",
+    "The send buffer can be safely reused",
+    "The request can later be passed to MPI_Wait or MPI_Test",
+    "The data has been delivered to the receiver"], a:[2],
+    e:"A non-blocking call only starts the operation and gives you a request. The buffer is safe to reuse only after MPI_Wait, or a true MPI_Test."},
+  {t:"MPI", q:"Which must be true when a blocking MPI_Recv returns in the receiving process?", multi:true, o:[
+    "The matching send has been posted",
+    "The matching send has returned",
+    "The buffer specified in the receiving process contains the received data",
+    "The buffer specified in the sending process can be reused"], a:[0,2],
+    e:"The data arrived, so a send must have been posted. Nothing is guaranteed about whether the send call has returned or whether the sender's buffer is reusable."},
+  {t:"MPI", q:"Four processes (ranks 0 to 3), each with x = rank + 1. Rank 0 calls MPI_Reduce with MPI_SUM and root = 2. What value does the root (rank 2) get?", o:[
+    "4", "6", "10", "24"], a:[2],
+    e:"1 + 2 + 3 + 4 = 10, and it is delivered to the root only."},
+  {t:"MPI", q:"Same setup (x = rank + 1 on ranks 0 to 3). Each rank calls MPI_Scan with MPI_SUM. What does rank 2 get?", o:[
+    "3", "6", "10", "2"], a:[1],
+    e:"MPI_Scan computes an inclusive prefix sum: 1 + 2 + 3 = 6 on rank 2."},
+  {t:"MPI", q:"A hybrid program makes all MPI calls from the main thread, inside an OpenMP parallel region. Which thread-support level matches the lecture's definition?", o:[
+    "MPI_THREAD_SINGLE", "MPI_THREAD_FUNNELED", "MPI_THREAD_SERIALIZED", "MPI_THREAD_MULTIPLE"], a:[1],
+    e:"SINGLE: MPI only outside parallel regions. FUNNELED: only the main thread calls MPI, including inside regions. SERIALIZED: any thread, one at a time. MULTIPLE: any thread, simultaneously."},
+
+  // ---- Performance analysis ----
+  {t:"Perf analysis", q:"Which of these are profiling tools (aggregate data, typically sampling)?", multi:true, o:[
+    "gprof", "VampirTrace", "perf", "mpiP"], a:[0,2,3],
+    e:"gprof, perf and mpiP are profilers. VampirTrace, Score-P, TAU and Projections are tracing tools."},
+  {t:"Perf analysis", q:"Function baz is called from both foo and bar. How many nodes represent baz in the calling context tree and in the call graph?", o:[
+    "CCT: 1, call graph: 1", "CCT: 2, call graph: 1", "CCT: 1, call graph: 2", "CCT: 2, call graph: 2"], a:[1],
+    e:"A CCT has a unique node per calling context, so baz appears twice. A call graph merges nodes with the same function name into one."},
+  {t:"Perf analysis", q:"Hatchet is best described as:", o:[
+    "A measurement tool that instruments programs",
+    "An analysis tool that loads profiles into a GraphFrame (a graph plus a pandas DataFrame)",
+    "A parallel file system",
+    "An MPI implementation"], a:[1],
+    e:"Hatchet does not collect data. It analyzes profiles collected by other tools, using pandas to filter, prune and aggregate."},
+  {t:"Perf analysis", q:"In the alpha-beta model T = α + nβ, what does 1/β represent?", o:[
+    "Latency", "Bandwidth", "Message size", "Number of hops"], a:[1],
+    e:"α is the latency, β is the time per unit of data, so 1/β is the bandwidth."},
+  {t:"Perf analysis", q:"Which parallel decomposition of a 2D stencil is more iso-efficient?", o:[
+    "1D decomposition", "2D decomposition"], a:[1],
+    e:"Communication/computation is about 2p/n for 1D but only about 4√p/n for 2D, so the problem only has to grow as p (not p²) to hold efficiency constant."},
+
+  // ---- Algorithms ----
+  {t:"Algorithms", q:"Which statements about Cannon's 2D matrix multiply are true?", multi:true, o:[
+    "Processes are arranged in a 2D virtual grid",
+    "There is an initial skew: row i of A shifted by i, column j of B shifted by j",
+    "Every process keeps multiple copies of A and B",
+    "Each process computes one sub-block of C"], a:[0,1,3],
+    e:"Cannon's keeps one block each of A and B per process and shifts them between steps. Multiple copies of A and B is Agarwal's 3D algorithm."},
+  {t:"Algorithms", q:"Which statements about Agarwal's 3D matrix multiply are true?", multi:true, o:[
+    "Processes are arranged in a 3D virtual grid",
+    "There are multiple copies of A and B, one in each plane",
+    "Data movement happens once before computation and once after",
+    "It uses less memory per process than Cannon's"], a:[0,1,2],
+    e:"Agarwal's trades memory (about p^(1/3) copies of the matrices) for less communication. Its per-process memory is larger than Cannon's."},
+  {t:"Algorithms", q:"A spanning-tree reduction uses a k-ary tree with k = 4 on p = 64 processes. How many phases does it take?", o:[
+    "2", "3", "4", "16"], a:[1],
+    e:"The number of phases is log_k(p) = log_4(64) = 3."},
+  {t:"Algorithms", q:"In all-to-all on a 2D mesh, why is a barrier needed between the row phase and the column phase?", o:[
+    "To reduce latency",
+    "Phase 2 forwards data received in phase 1, so phase 1 must finish first",
+    "To check for deadlock",
+    "Because rows and columns share the same links"], a:[1],
+    e:"The column phase sends data that arrived during the row phase."},
+
+  // ---- CUDA ----
+  {t:"CUDA", q:"What is the maximum number of threads in one CUDA thread block?", o:[
+    "256", "512", "1024", "2048"], a:[2],
+    e:"A block has at most 1024 threads. A grid can have many blocks."},
+  {t:"CUDA", q:"Which statements about GPU memory are true?", multi:true, o:[
+    "Shared memory is visible to all threads in the same block",
+    "Local memory is physically stored in global memory",
+    "Global memory is allocated with cudaMalloc",
+    "Shared memory is visible to every thread in the whole grid"], a:[0,1,2],
+    e:"Shared memory (__shared__) lives in the SM and is visible only within one block. Local memory is private to a thread but stored in global memory."},
+  {t:"CUDA", q:"N = 1,000,000 elements, 256 threads per block, numBlocks = N/threadsPerBlock + (N % threadsPerBlock != 0). How many blocks?", o:[
+    "3906", "3907", "4096", "3125"], a:[1],
+    e:"1,000,000 / 256 = 3906 with remainder 64, so one more block is added: 3907."},
+  {t:"CUDA", q:"__syncthreads() synchronizes:", o:[
+    "All threads in the grid", "All threads in one block", "The CPU and GPU", "Only the threads in one warp"], a:[1],
+    e:"It is a barrier for all threads of one block, used between loading to shared memory and computing from it."},
+  {t:"CUDA", q:"What are CUDA streams mainly used for?", o:[
+    "Overlapping kernels and memory copies",
+    "Increasing the block size limit",
+    "Allocating shared memory",
+    "Replacing cudaMalloc"], a:[0],
+    e:"Streams let operations such as kernels and cudaMemcpyAsync run concurrently, for example copying one chunk while computing on another."},
+
+  // ---- Performance issues ----
+  {t:"Perf issues", q:"Rank 0 does all of the file I/O while the other ranks sit idle. This is an example of:", o:[
+    "Load imbalance caused by OS noise", "A serial bottleneck", "Speculative loss", "A race condition"], a:[1],
+    e:"One process busy while the others wait is a serial bottleneck. Fixes include parallel or hierarchical I/O."},
+  {t:"Perf issues", q:"Four processes have computational loads 23, 58, 67 and 44. What is the load imbalance (max load / mean load)?", o:[
+    "0.72", "1.17", "1.40", "2.91"], a:[2],
+    e:"Mean = 192/4 = 48. Max/mean = 67/48 ≈ 1.40. A perfectly balanced load would be 1.0."},
+  {t:"Perf issues", q:"Which of these help reduce OS noise?", multi:true, o:[
+    "Running a light-weight kernel",
+    "Turning off unnecessary daemons",
+    "Dedicating some cores to OS daemons",
+    "Running more background services"], a:[0,1,2],
+    e:"Fewer, less frequent interruptions mean less jitter. More services would add noise."},
+  {t:"Perf issues", q:"Which methods are scalable approaches to load balancing?", multi:true, o:[
+    "Centralized load balancing (one process gathers all the load information)",
+    "Neighborhood work stealing",
+    "Hierarchical load balancing"], a:[1,2],
+    e:"A centralized scheme creates a serial bottleneck as p grows. Work stealing and hierarchical schemes avoid a single point."},
+
+  // ---- MPI+X ----
+  {t:"MPI+X", q:"Which are reasons to use MPI+OpenMP instead of MPI everywhere?", multi:true, o:[
+    "Processes are heavy-weight",
+    "Fewer processes means fewer messages and a larger grain size",
+    "Threads can share data on a multi-core node",
+    "It removes the need for any synchronization"], a:[0,1,2],
+    e:"Hybrid reduces processes and messages and lets threads share memory, but threads still need synchronization (races)."},
+  {t:"MPI+X", q:"A node has 4 GPUs. Each MPI rank calls cudaSetDevice(myrank % deviceCount). Which device does global rank 5 use?", o:[
+    "0", "1", "4", "5"], a:[1],
+    e:"5 % 4 = 1. Ranks 1 and 5 would share device 1 if there are more ranks than GPUs."},
+
+  // ---- Networks ----
+  {t:"Networks", q:"What is the diameter of a 2D torus with 64 switches arranged as 8 × 8?", o:[
+    "14", "8", "16", "4"], a:[1],
+    e:"d-dimensional torus: ⌊s^(1/d)/2⌋ × d = ⌊8/2⌋ × 2 = 8. (The 2D mesh would be (8 − 1) × 2 = 14.)"},
+  {t:"Networks", q:"A 3-level fat-tree uses routers with radix k = 8. What is the maximum number of nodes?", o:[
+    "64", "128", "256", "512"], a:[1],
+    e:"k × (k/2) × (k/2) = 8 × 4 × 4 = 128."},
+  {t:"Networks", q:"What is the diameter of a dragonfly network with all-to-all connections within each supernode?", o:[
+    "2", "3", "5", "7"], a:[1],
+    e:"The lecture gives 3 for all-to-all within a supernode and 5 for row-column all-to-all."},
+  {t:"Networks", q:"Which approaches does the lecture give for mitigating network congestion?", multi:true, o:[
+    "Topology-aware node allocation",
+    "Congestion- or flow-aware adaptive routing",
+    "Topology-aware mapping of processes to nodes within a job",
+    "Adding more computation to each time step"], a:[0,1,2],
+    e:"In the pF3D study, the variability came entirely from communication (job placement and contention), not computation."},
+
+  // ---- File systems ----
+  {t:"File systems", q:"In a Lustre-style parallel file system, the metadata server (MDS) serves:", o:[
+    "The contents of the files",
+    "File metadata (ownership, permissions) and inode/directory updates",
+    "MPI messages between nodes",
+    "Checkpoints for the burst buffer"], a:[1],
+    e:"File data lives on the OSTs behind the object storage servers (OSSs). The MDS handles metadata."},
+  {t:"File systems", q:"How does a parallel file system improve I/O bandwidth?", o:[
+    "By using a single fast disk",
+    "By spreading reads and writes across multiple OSTs, even for a single file (striping)",
+    "By compressing all data",
+    "By running all I/O on one designated process"], a:[1],
+    e:"Files can be striped within and across multiple I/O servers, so many disks work at once."},
+  {t:"File systems", q:"Which are burst buffer use cases from the lecture?", multi:true, o:[
+    "Storing checkpoint data",
+    "Prefetching input data",
+    "Workflows that couple simulations to analysis or visualization tasks",
+    "Long-term archival of data"], a:[0,1,2],
+    e:"A burst buffer is fast intermediate storage (typically non-volatile memory) between the compute nodes and the parallel file system. Archiving is what tape drives are for."},
+  {t:"File systems", q:"Which of these is an I/O middleware library (not high-level, not low-level)?", o:[
+    "HDF5", "NetCDF", "MPI-IO", "POSIX I/O"], a:[2],
+    e:"HDF5 and NetCDF are high-level libraries and file formats for n-dimensional data. MPI-IO is middleware, and POSIX I/O is the low-level interface."},
+  {t:"File systems", q:"Which is a lightweight I/O profiling tool from Argonne National Laboratory?", o:[
+    "Recorder", "Darshan", "Hatchet", "Nsight Systems"], a:[1],
+    e:"Darshan is the lightweight profiler from Argonne. Recorder is a tracing framework for I/O from UIUC."}
+];
+
+const state = Q.map(() => ({sel: new Set(), checked: false, ok: false}));
+let filter = "All";
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const L = "ABCDEFGH";
+
+// Render a question text: lines that look like code (start with int/#pragma/for/printf/}) go in a <code> block
+function qHTML(text) {
+  const parts = text.split("\n\n");
+  if (parts.length < 2) return fmt(text);
+  return fmt(parts[0]) + "<br><code style=\"display:block;margin-top:8px;padding:10px 12px;white-space:pre;overflow-x:auto;\">" + esc(parts.slice(1).join("\n")) + "</code>";
+}
+
+function build() {
+  const list = $("list");
+  list.innerHTML = "";
+  Q.forEach((q, i) => {
+    const multi = !!q.multi;
+    const card = document.createElement("section");
+    card.className = "q";
+    card.dataset.topic = q.t;
+    card.id = "q" + i;
+    const opts = q.o.map((o, j) =>
+      `<label class="opt" data-j="${j}"><input type="${multi ? "checkbox" : "radio"}" name="q${i}" value="${j}"><span><b style="font-family:var(--font-mono);font-weight:500;margin-right:6px">${L[j]}.</b>${fmt(o)}</span><span class="mark"></span></label>`
+    ).join("");
+    card.innerHTML =
+      `<div class="meta"><span class="num">Q${i + 1}</span><span class="tag">${esc(q.t)}</span><span class="mode">${multi ? "Select all that apply" : "Select one"}</span></div>` +
+      `<p class="qt">${qHTML(q.q)}</p>` +
+      `<div class="opts">${opts}</div>` +
+      `<div class="act"><button class="primary" type="button" disabled>Check</button><span class="verdict"></span></div>` +
+      `<div class="exp" hidden></div>`;
+    list.appendChild(card);
+
+    const btn = card.querySelector("button");
+    card.querySelectorAll("input").forEach(inp => {
+      inp.addEventListener("change", () => {
+        if (state[i].checked) return;
+        const j = +inp.value;
+        if (multi) { inp.checked ? state[i].sel.add(j) : state[i].sel.delete(j); }
+        else { state[i].sel = new Set([j]); }
+        card.querySelectorAll("label.opt").forEach(l => {
+          l.classList.toggle("sel", state[i].sel.has(+l.dataset.j));
+        });
+        btn.disabled = state[i].sel.size === 0;
+      });
+    });
+    btn.addEventListener("click", () => check(i));
+  });
+}
+
+function check(i) {
+  const q = Q[i], s = state[i];
+  if (s.checked || s.sel.size === 0) return;
+  s.checked = true;
+  const right = new Set(q.a);
+  s.ok = s.sel.size === right.size && [...s.sel].every(x => right.has(x));
+  const card = $("q" + i);
+  card.classList.add("done");
+  card.querySelectorAll("input").forEach(x => x.disabled = true);
+  card.querySelectorAll("label.opt").forEach(l => {
+    const j = +l.dataset.j, mark = l.querySelector(".mark");
+    l.classList.remove("sel");
+    if (right.has(j) && s.sel.has(j)) { l.classList.add("right"); mark.textContent = "Correct"; }
+    else if (!right.has(j) && s.sel.has(j)) { l.classList.add("wrong"); mark.textContent = "Wrong"; }
+    else if (right.has(j)) { l.classList.add("missed"); mark.textContent = "Answer"; }
+  });
+  const v = card.querySelector(".verdict");
+  v.textContent = s.ok ? "Correct" : "Not quite";
+  v.className = "verdict " + (s.ok ? "ok" : "no");
+  card.querySelector("button").hidden = true;
+  const ex = card.querySelector(".exp");
+  ex.textContent = q.e;
+  ex.hidden = false;
+  update();
+}
+
+function update() {
+  const total = Q.length;
+  const ans = state.filter(s => s.checked).length;
+  const ok = state.filter(s => s.ok).length;
+  $("sTot").textContent = total;
+  $("sAns").textContent = ans;
+  $("sOk").textContent = ok;
+  $("sPct").textContent = ans ? Math.round(100 * ok / ans) + "%" : "0%";
+  $("progBar").style.width = (100 * ans / total) + "%";
+  const fin = $("final");
+  if (ans === total) {
+    fin.hidden = false;
+    $("finalTitle").textContent = "Finished: " + ok + " of " + total + " correct";
+    const weak = {};
+    Q.forEach((q, i) => { if (!state[i].ok) weak[q.t] = (weak[q.t] || 0) + 1; });
+    const keys = Object.keys(weak).sort((a, b) => weak[b] - weak[a]);
+    $("finalText").textContent = keys.length ? "Topics to review: " + keys.map(k => k + " (" + weak[k] + " missed)").join(", ") : "No misses. Nice.";
+  } else fin.hidden = true;
+}
+
+function applyFilter() {
+  document.querySelectorAll(".q").forEach(c => c.classList.toggle("hidden", filter !== "All" && c.dataset.topic !== filter));
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === filter));
+}
+
+function buildChips() {
+  const topics = ["All", ...new Set(Q.map(q => q.t))];
+  $("chips").innerHTML = "";
+  topics.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.f = t; b.textContent = t;
+    b.addEventListener("click", () => { filter = t; applyFilter(); });
+    $("chips").appendChild(b);
+  });
+}
+
+function reset() {
+  state.forEach(s => { s.sel = new Set(); s.checked = false; s.ok = false; });
+  build(); applyFilter(); update();
+  window.scrollTo({top: 0});
+}
+
+$("resetBtn").addEventListener("click", reset);
+$("retryBtn").addEventListener("click", reset);
+buildChips(); build(); applyFilter(); update();
+</script>
+
+</body>
+</html>
