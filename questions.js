@@ -1755,18 +1755,6 @@ const QUESTIONS = [
       },
       {
         topic: "Stencil",
-        q: "Which computations does the lecture give as examples of where stencils are used?",
-        options: [
-          "Heat diffusion",
-          "The Jacobi method",
-          "The Gauss-Seidel method",
-          "Sorting a list of strings",
-        ],
-        answer: "ABC",
-        why: "The slide lists heat diffusion, the Jacobi method and the Gauss-Seidel method.",
-      },
-      {
-        topic: "Stencil",
         q: "Which statements about Conway's Game of Life are true per the slides?",
         options: [
           "It is a two-dimensional grid of cells",
@@ -3236,18 +3224,6 @@ const QUESTIONS = [
   },
   {
     topic: "Algorithms",
-    q: "Cannon's algorithm with n = 1024 and p = 16. Using memory ≈ 3n²/p, how many matrix elements does one process hold (A, B and C blocks)?",
-    options: [
-      "196,608",
-      "786,432",
-      "3,145,728",
-      "65,536",
-    ],
-    answer: "A",
-    why: "3 × 1024² / 16 = 3 × 1,048,576 / 16 = 196,608.",
-  },
-  {
-    topic: "Algorithms",
     q: "Agarwal's 3D algorithm uses p = 512 processes arranged as a cube. How long is each side?",
     options: [
       "8",
@@ -3367,19 +3343,6 @@ const QUESTIONS = [
     ],
     answer: "AB",
     why: "Global memory is off-chip DRAM. Local memory is private to a thread but physically stored in global memory.",
-  },
-  {
-    topic: "CUDA",
-    q: "How many threads are launched in total?",
-    code: "vecAdd<<<64, 256>>>(a, b, c, n);",
-    options: [
-      "16,384",
-      "320",
-      "64",
-      "256",
-    ],
-    answer: "A",
-    why: "64 blocks × 256 threads per block = 16,384.",
   },
   {
     topic: "CUDA",
@@ -4393,18 +4356,6 @@ const QUESTIONS = [
   },
   {
     topic: "Perf issues",
-    q: "A student lists plain load imbalance as a cause of run-to-run performance VARIABILITY. Why is this considered incorrect?",
-    options: [
-      "Plain load imbalance is repeatable, so it makes performance poor but not variable",
-      "Load imbalance never affects performance",
-      "Load imbalance only happens on GPUs",
-      "Load imbalance is another name for OS jitter",
-    ],
-    answer: "A",
-    why: "Non-deterministic or dynamic imbalance can vary between runs, but a fixed uneven partition gives the same slow time each time.",
-  },
-  {
-    topic: "Perf issues",
     q: "Which are reasonable ways to reduce variability caused by OS noise or contention?",
     options: [
       "Run a lightweight kernel or reduce daemons on compute nodes",
@@ -5045,14 +4996,6 @@ const QUESTIONS = [
   {
     topic: "Midterm 1",
     type: "blank",
-    q: "What is printed? The code gives each thread its own copy of val, initialized to 5, and the copies are discarded after the loop, so the program prints ___.",
-    code: "int val = 5;\n#pragma omp parallel for firstprivate(val)\nfor (int i = 0; i < 4; i++) { val = val + 1; }\nprintf(\"%d\\n\", val);",
-    answer: ["5"],
-    why: "firstprivate does not copy values back. The original val is still 5.",
-  },
-  {
-    topic: "Midterm 1",
-    type: "blank",
     q: "What is printed? A reduction with the original value 10 adds 0+1+2+3+4, so it prints ___.",
     code: "int val = 10;\n#pragma omp parallel for reduction(+: val)\nfor (int i = 0; i < 5; i++) { val += i; }\nprintf(\"%d\\n\", val);",
     answer: ["20"],
@@ -5089,20 +5032,6 @@ const QUESTIONS = [
   {
     topic: "Midterm 1",
     type: "blank",
-    q: "MPI_Allreduce delivers the reduced result to ___ processes, while MPI_Reduce delivers it only to the root.",
-    answer: ["all", "every", "each"],
-    why: "Allreduce leaves the same result everywhere.",
-  },
-  {
-    topic: "Midterm 1",
-    type: "blank",
-    q: "MPI_THREAD____ means only the main thread makes MPI calls, even inside OpenMP parallel regions.",
-    answer: ["funneled", "funnelled"],
-    why: "SINGLE: no threads. FUNNELED: main thread only. SERIALIZED: any thread, one at a time. MULTIPLE: any thread, simultaneously.",
-  },
-  {
-    topic: "Midterm 1",
-    type: "blank",
     q: "In weak scaling, the problem size per ___ stays fixed, so the total problem size ___ as more resources are added.",
     answer: [["process", "processor", "thread", "core", "resource"], ["grows", "increases", "scales", "grows proportionally"]],
     why: "Strong scaling fixes the total size instead.",
@@ -5113,13 +5042,6 @@ const QUESTIONS = [
     q: "In strong scaling, the ___ problem size stays fixed as more processes are added.",
     answer: ["total", "global", "overall", "whole"],
     why: "Each process therefore gets less work.",
-  },
-  {
-    topic: "Midterm 1",
-    type: "blank",
-    q: "In an SPMD program every process runs the ___ code, but each works on different ___.",
-    answer: [["same", "identical"], ["data"]],
-    why: "Processes can still behave differently by branching on their rank.",
   },
   {
     topic: "Midterm 1",
@@ -5229,13 +5151,6 @@ const QUESTIONS = [
   {
     topic: "Midterm 2",
     type: "blank",
-    q: "Of MPI, OpenMP, CUDA and Pthreads, only ___ can be used alone to run a parallel program across several nodes of a distributed-memory machine.",
-    answer: ["MPI"],
-    why: "The others work within one node (threads on CPU cores, or one GPU).",
-  },
-  {
-    topic: "Midterm 2",
-    type: "blank",
     q: "When a blocking MPI_Recv returns, the matching send has at least been ___ , but it has not necessarily returned.",
     answer: ["posted", "started", "initiated", "called"],
     why: "The receive buffer holds the data. Nothing is promised about the sender's call returning or the sender's buffer.",
@@ -5332,13 +5247,6 @@ const QUESTIONS = [
     q: "The critical path of a parallel program determines its ___ possible execution time.",
     answer: ["minimum", "shortest", "lowest", "smallest", "fastest"],
     why: "Speeding up work that is off the critical path does not shorten the run.",
-  },
-  {
-    topic: "Midterm 2",
-    type: "blank",
-    q: "Two parallel matrix multiply algorithms are Cannon's 2D algorithm and ___ 3D algorithm.",
-    answer: ["Agarwal's", "Agarwal", "Agarwals"],
-    why: "Agarwal's uses a 3D grid and extra copies of the matrices.",
   },
   {
     topic: "Midterm 2",
@@ -5451,13 +5359,6 @@ const QUESTIONS = [
     q: "For a 1D decomposition of a 2D stencil with n = 1024 and p = 16 processes, each process sends ___ elements per iteration to its two neighbors.",
     answer: ["2048"],
     why: "2n = 2 × 1024.",
-  },
-  {
-    topic: "Midterm 2",
-    type: "blank",
-    q: "For a 2D (block) decomposition of a 2D stencil with n = 1024 and p = 16 processes, each process sends ___ elements per iteration to its four neighbors.",
-    answer: ["1024"],
-    why: "Each block is 256 × 256, and it sends one edge of 256 elements to each of 4 neighbors.",
   },
   {
     topic: "Midterm 2",
@@ -5770,13 +5671,6 @@ const QUESTIONS = [
   {
     topic: "Midterm 2",
     type: "blank",
-    q: "Fat-tree networks were proposed by Charles ___ in 1985.",
-    answer: ["Leiserson"],
-    why: "Mesh/torus and dragonfly networks are the other topologies in the lecture.",
-  },
-  {
-    topic: "Midterm 2",
-    type: "blank",
     q: "In static routing, each router is pre-programmed with a routing table. ___ routing, in contrast, adapts to network congestion.",
     answer: ["adaptive"],
     why: "Dynamic routing can change at run time, and adaptive routing reacts to congestion.",
@@ -5815,13 +5709,6 @@ const QUESTIONS = [
     q: "Tape drives are used for ___ data.",
     answer: ["archiving", "archival", "archive", "storing archives", "long-term storage"],
     why: "A robotic arm fetches the right tape.",
-  },
-  {
-    topic: "Midterm 2",
-    type: "blank",
-    q: "In non-parallel I/O, one designated process does all the I/O, which is not ___ .",
-    answer: ["scalable", "scalable to many processes"],
-    why: "All the data funnels through one process.",
   },
 ];
   
