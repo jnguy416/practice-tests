@@ -126,7 +126,7 @@ const KEY = "cmsc416-srs-v1";
 const blank = () => ({
   cards: {},
   daily: { day: 0, new: 0, rev: 0, reps: 0, again: 0, extra: 0 },
-  settings: { newPerDay: 20, randomNew: false },
+  settings: { newPerDay: 50, randomNew: false },
 });
 let store = blank();
 let persistOK = true;
@@ -180,8 +180,12 @@ function pickNext(now) {
   const learnNow = b.learn.filter(q => due(q) <= now).sort(byDue);
   if (learnNow.length) return learnNow[0];
   if (revLeft() > 0 && b.review.length) return [...b.review].sort(byDue)[0];
-  if (newLeft() > 0 && b.new.length)
-    return store.settings.randomNew ? [...b.new].sort((a, c) => a.rnd - c.rnd)[0] : b.new[0];
+  if (newLeft() > 0 && b.new.length) {
+    if (ui.topic === "All" || store.settings.randomNew) {
+      return [...b.new].sort((a, b) => a.rnd - b.rnd)[0];
+    }
+    return b.new[0];
+  }
   if (b.learn.length) return [...b.learn].sort(byDue)[0];   // learn ahead
   return null;
 }
@@ -492,9 +496,7 @@ document.addEventListener("keydown", e => {
 
 // ---------- start ----------
 $("intro").textContent =
-  `Each card comes back just before you would forget it. Read the question, try to recall the answer ` +
-  `(you can also pick your choices), click Show answer, then rate how well you remembered: ` +
-  `Again (forgot), Hard, Good or Easy. Cards you struggle with return sooner. ` +
+  `Cards you struggle with return sooner. ` +
   `${Q.length} cards in total. Progress is saved in this browser.`;
 $("undoBtn").addEventListener("click", undo);
 load();
