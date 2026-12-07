@@ -19,8 +19,10 @@ const Q = QUESTIONS.map(q => {
     originalIndex: index
   }));
 
-  // Shuffle answers
-  const shuffled = shuffle(options);
+  // Shuffle answers, except True/False questions, which keep their written order
+  const isTF = q.options.length === 2 &&
+    q.options.map(o => String(o).trim().toLowerCase()).sort().join("|") === "false|true";
+  const shuffled = isTF ? options : shuffle(options);
 
   // Find the new positions of the correct answers
   const correct = shuffled

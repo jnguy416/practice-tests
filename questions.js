@@ -4918,13 +4918,6 @@ const QUESTIONS = [
   },
   {
     topic: "File systems",
-    q: "GPFS is IBM's parallel file system, now called Spectrum Scale.",
-    options: ["True", "False"],
-    answer: "A",
-    why: "Lustre, BeeGFS and PVFS are other parallel file systems.",
-  },
-  {
-    topic: "File systems",
     q: "Recorder can capture I/O activity from HDF5, MPI-IO and POSIX I/O.",
     options: ["True", "False"],
     answer: "A",
@@ -5310,13 +5303,6 @@ const QUESTIONS = [
     q: "In Agarwal's algorithm, A is duplicated along one axis and B along another, each process multiplies locally, and then a ___ (or all-to-all) along the third axis forms C.",
     answer: ["reduction", "reduce", "all-to-all", "alltoall", "sum"],
     why: "The local products are summed along the axis that was not used for duplication.",
-  },
-  {
-    topic: "Midterm 2",
-    type: "blank",
-    q: "Agarwal's algorithm needs ___ memory per process than Cannon's, in exchange for less communication.",
-    answer: ["more", "greater", "higher", "extra"],
-    why: "It stores extra copies of A and B.",
   },
   {
     topic: "Midterm 2",
