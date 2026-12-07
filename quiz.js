@@ -507,6 +507,22 @@ function bindOptions() {
   });
 }
 
+// ---------- themes ----------
+function bindThemes() {
+  const select = $("themeSelect");
+  const saved = localStorage.getItem("cmsc416-theme") || "light";
+
+  document.documentElement.dataset.theme = saved;
+  select.value = saved;
+
+  select.addEventListener("change", () => {
+    const theme = select.value;
+
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("cmsc416-theme", theme);
+  });
+}
+
 // ---------- keyboard ----------
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -557,5 +573,6 @@ $("undoBtn").addEventListener("click", undo);
 load();
 $("warn").hidden = persistOK;
 bindOptions();
+bindThemes();
 show();
 setInterval(() => { if (!ui.cur) show(); }, 15000);   // re-check while waiting on a learning card

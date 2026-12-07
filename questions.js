@@ -1026,18 +1026,6 @@ const QUESTIONS = [
       },
       {
         topic: "Perf issues",
-        q: "A program performs 2 × 10^12 floating point operations in 4 seconds. What is its flop/s?",
-        options: [
-          "5 × 10^11",
-          "2 × 10^12",
-          "8 × 10^12",
-          "5 × 10^12",
-        ],
-        answer: "A",
-        why: "flop/s = operations / time = 2 × 10^12 / 4 = 5 × 10^11.",
-      },
-      {
-        topic: "Perf issues",
         q: "Which of these are 'peak' limits on the best performance we can get, per the lecture?",
         options: [
           "Peak flop/s",
