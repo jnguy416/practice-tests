@@ -510,7 +510,7 @@ const QUESTIONS = [
       },
       {
         topic: "Basics",
-        q: "Using the same numbers (100 s on 1 process, 40 s on 4 processes), what is the parallel efficiency?",
+        q: "100 s on 1 process, 40 s on 4 processes, what is the parallel efficiency?",
         options: [
           "0.25",
           "0.625",
@@ -1776,18 +1776,6 @@ const QUESTIONS = [
         ],
         answer: "ABC",
         why: "The slide lists heat diffusion, the Jacobi method and the Gauss-Seidel method.",
-      },
-      {
-        topic: "Stencil",
-        q: "In the 3D 7-point stencil figure, how many neighboring cells does the center cell read from?",
-        options: [
-          "4",
-          "6",
-          "7",
-          "26",
-        ],
-        answer: "B",
-        why: "The figure shows six arrows into the center cell (the 7 points are the center plus these six neighbors).",
       },
       {
         topic: "Stencil",

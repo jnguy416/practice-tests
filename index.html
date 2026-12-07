@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CMSC416 Practice Quiz</title>
+<title>CMSC416 Flashcards</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,37 +11,48 @@
 
 <main class="wrap">
   <header>
-    <h1>CMSC416 Practice Quiz</h1>
+    <h1>CMSC416 Flashcards</h1>
     <p id="intro"></p>
   </header>
 
+  <div class="warn" id="warn" hidden>
+    This browser is blocking storage, so your progress cannot be saved. It will reset when you close the page.
+  </div>
+
   <div class="bar">
-    <div class="stats" aria-live="polite">
-      <span>Answered <b id="sAns">0</b> / <b id="sTot">0</b></span>
-      <span>Correct <b id="sOk">0</b></span>
-      <span>Score <b id="sPct">0%</b></span>
+    <div class="counts" aria-live="polite">
+      <span class="cnt c-new" id="cNewWrap">New <b id="cNew">0</b></span>
+      <span class="cnt c-learn" id="cLearnWrap">Learning <b id="cLearn">0</b></span>
+      <span class="cnt c-rev" id="cRevWrap">To review <b id="cRev">0</b></span>
     </div>
-    <button id="resetBtn" type="button">Reset all</button>
-    <div class="prog"><i id="progBar"></i></div>
+    <button id="undoBtn" type="button" disabled title="Undo last rating (Z)">Undo</button>
   </div>
 
-  <div class="setup">
-    <label>Questions
-      <input type="number" id="count" min="1" value="10">
-    </label>
-    <span class="of">of <b id="poolSize"></b> available</span>
-    <label class="shuf"><input type="checkbox" id="shuffle" checked> Random order</label>
-    <button class="primary" type="button" id="startBtn">New quiz</button>
-  </div>
+  <div class="chips" id="chips" role="group" aria-label="Choose a topic to study"></div>
 
-  <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
-  <div id="list"></div>
+  <div id="stage"></div>
 
-  <div class="final" id="final" hidden>
-    <h2 id="finalTitle"></h2>
-    <p id="finalText"></p>
-    <button class="primary" type="button" id="retryBtn">Start over</button>
-  </div>
+  <details class="panel">
+    <summary>Stats</summary>
+    <div id="stats"></div>
+  </details>
+
+  <details class="panel">
+    <summary>Options and backup</summary>
+    <div class="row">
+      <label>New cards per day
+        <input type="number" id="newPerDay" min="0" value="20">
+      </label>
+      <label class="shuf"><input type="checkbox" id="randomNew"> Random order for new cards</label>
+    </div>
+    <div class="row">
+      <button type="button" id="exportBtn">Export progress</button>
+      <button type="button" id="importBtn">Import progress</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button type="button" id="resetBtn" class="danger">Reset all progress</button>
+    </div>
+    <p class="hint">Progress lives in this browser only. Export a backup if you want to move it to another device.</p>
+  </details>
 </main>
 
 <script src="questions.js"></script>
