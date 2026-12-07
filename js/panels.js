@@ -140,6 +140,7 @@ function ensureFlagPanel() {
 }
 
 function renderFlagged() {
+  pruneFlagged();   // only keep flags for questions that still exist
   const p = ensureFlagPanel();
   const items = Object.entries(store.flagged);
   p.hidden = items.length === 0;

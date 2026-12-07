@@ -27,3 +27,15 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(store)); }
   catch (e) { persistOK = false; $("warn").hidden = false; }
 }
+
+// Drop flags whose question no longer exists in questions.js (deleted or edited).
+// Returns how many were removed.
+function pruneFlagged() {
+  const ids = new Set(Q.map(q => q.id));
+  let removed = 0;
+  for (const id of Object.keys(store.flagged)) {
+    if (!ids.has(id)) { delete store.flagged[id]; removed++; }
+  }
+  if (removed) save();
+  return removed;
+}
