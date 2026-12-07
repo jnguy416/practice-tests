@@ -1,8 +1,22 @@
-// Spaced-repetition (Anki-style) study logic. To add questions, edit questions.js only.
+// Spaced-repetition study logic. To add questions, edit questions.js only.
 // Progress is saved in this browser's localStorage, keyed by question text,
 // so adding, reordering or editing other questions never wipes your history.
 
 const LETTERS = "ABCDEFGH";
+
+// shuffle the answers in the array
+function shuffle(array) {
+  const a = [...array];
+
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+
+  return a;
+}
+
+
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const inlineCode = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -22,11 +36,37 @@ function hash(s) {   // small string hash (cyrb53) -> base36
 
 const seen = {};
 const Q = QUESTIONS.map(q => {
-  const correct = [...q.answer].map(c => LETTERS.indexOf(c));
+  // Original correct answer indexes (A=0, B=1, etc.)
+  const correctIndexes = [...q.answer].map(c => LETTERS.indexOf(c));
+
+  // Pair every answer with its original index
+  const options = q.options.map((text, index) => ({
+    text,
+    originalIndex: index
+  }));
+
+  // Shuffle answers
+  const shuffled = shuffle(options);
+
+  // Find the new positions of the correct answers
+  const correct = shuffled
+    .map((option, index) =>
+      correctIndexes.includes(option.originalIndex) ? index : -1
+    )
+    .filter(index => index !== -1);
+
   let id = hash(q.topic + "|" + q.q + "|" + (q.code || ""));
-  while (seen[id]) id += "x";          // identical duplicate text: keep ids distinct
+  while (seen[id]) id += "x";
   seen[id] = true;
-  return { ...q, id, correct, multi: !!q.multi || correct.length > 1, rnd: Math.random() };
+
+  return {
+    ...q,
+    options: shuffled.map(option => option.text),
+    id,
+    correct,
+    multi: !!q.multi || correct.length > 1,
+    rnd: Math.random()
+  };
 });
 
 // ---- scheduler ----
@@ -493,6 +533,21 @@ document.addEventListener("keydown", e => {
     e.preventDefault(); rate(3);
   }
 });
+
+// drop down for the topic tags
+$("toggleChips").addEventListener("click", () => {
+  const box = $("chips");
+  const btn = $("toggleChips");
+
+  box.hidden = !box.hidden;
+
+  btn.textContent = box.hidden
+    ? "Show Topics ▼"
+    : "Hide Topics ▲";
+
+  btn.setAttribute("aria-expanded", String(!box.hidden));
+});
+
 
 // ---------- start ----------
 $("intro").textContent =

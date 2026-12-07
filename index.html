@@ -28,7 +28,12 @@
     <button id="undoBtn" type="button" disabled title="Undo last rating (Z)">Undo</button>
   </div>
 
-  <div class="chips" id="chips" role="group" aria-label="Choose a topic to study"></div>
+  <button id="toggleChips" type="button" aria-expanded="false">
+    Show Topics ▼
+  </button>
+  
+  <div class="chips" id="chips" role="group"
+       aria-label="Choose a topic to study" hidden></div>
 
   <div id="stage"></div>
 
