@@ -1,5 +1,8 @@
+
 :root,
 :root[data-theme="light"] {
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --bg: #f5f6f8;
   --surface: #ffffff;
   --fg: #1d2330;
@@ -34,79 +37,79 @@
   color-scheme: dark;
 }
 
-/* Ocean theme */
+/* Ocean - Dark blue */
 :root[data-theme="ocean"] {
-  --bg: #eaf5f8;
-  --surface: #ffffff;
-  --fg: #173b4b;
-  --muted: #668594;
-  --line: #cce3eb;
-  --accent: #0786a8;
-  --accent-soft: #d8f0f6;
-  --good: #209b83;
-  --good-soft: #d9f2e9;
-  --bad: #d95765;
-  --bad-soft: #fbe5e8;
-  --code-bg: #e1eff3;
-  --hard: #a66b18;
-  color-scheme: light;
+  --bg: #101d29;
+  --surface: #192b3a;
+  --fg: #e1f2fa;
+  --muted: #94b6c7;
+  --line: #304b5c;
+  --accent: #35b9dc;
+  --accent-soft: #1d4052;
+  --good: #55d6b0;
+  --good-soft: #1b4039;
+  --bad: #ff8290;
+  --bad-soft: #492c3b;
+  --code-bg: #203747;
+  --hard: #edbd67;
+  color-scheme: dark;
 }
 
-/* Forest theme */
+/* Forest - Dark green */
 :root[data-theme="forest"] {
-  --bg: #edf3eb;
-  --surface: #ffffff;
-  --fg: #263b2c;
-  --muted: #718373;
-  --line: #d5e2d3;
-  --accent: #4d875b;
-  --accent-soft: #dfeddf;
-  --good: #31845a;
-  --good-soft: #dcefe2;
-  --bad: #cb5b54;
-  --bad-soft: #f8e4df;
-  --code-bg: #e5ede3;
-  --hard: #a16b24;
-  color-scheme: light;
+  --bg: #142019;
+  --surface: #1e3025;
+  --fg: #e3f0e5;
+  --muted: #a0b6a3;
+  --line: #354c3b;
+  --accent: #78bd83;
+  --accent-soft: #294432;
+  --good: #70d69a;
+  --good-soft: #204532;
+  --bad: #ff8c83;
+  --bad-soft: #482b2a;
+  --code-bg: #293c2e;
+  --hard: #e5bd70;
+  color-scheme: dark;
 }
 
-/* Sunset theme */
+/* Sunset - Dark warm */
 :root[data-theme="sunset"] {
-  --bg: #fff3ed;
-  --surface: #ffffff;
-  --fg: #49302b;
-  --muted: #92736b;
-  --line: #f0d9cf;
-  --accent: #e47b50;
-  --accent-soft: #fbe3d7;
-  --good: #579b76;
-  --good-soft: #e0f1e4;
-  --bad: #d74e56;
-  --bad-soft: #fbe2e1;
-  --code-bg: #f7e8e0;
-  --hard: #a66a22;
-  color-scheme: light;
+  --bg: #241714;
+  --surface: #38231f;
+  --fg: #f8e9df;
+  --muted: #c4a397;
+  --line: #594039;
+  --accent: #ff986b;
+  --accent-soft: #553126;
+  --good: #79c99a;
+  --good-soft: #264534;
+  --bad: #ff8585;
+  --bad-soft: #542a2b;
+  --code-bg: #462c25;
+  --hard: #eac078;
+  color-scheme: dark;
 }
 
-/* Purple theme */
+/* Purple - Dark violet */
 :root[data-theme="purple"] {
-  --bg: #f3effa;
-  --surface: #ffffff;
-  --fg: #302344;
-  --muted: #817392;
-  --line: #e0d7ed;
-  --accent: #8053c7;
-  --accent-soft: #ece2fa;
-  --good: #36845e;
-  --good-soft: #e0f1e6;
-  --bad: #c34c67;
-  --bad-soft: #f8e2e9;
-  --code-bg: #ece6f4;
-  --hard: #a36a20;
-  color-scheme: light;
+  --bg: #1b1527;
+  --surface: #2a203b;
+  --fg: #eee5fa;
+  --muted: #b1a1c9;
+  --line: #46365e;
+  --accent: #b28af5;
+  --accent-soft: #3c2b57;
+  --good: #76d5a0;
+  --good-soft: #234432;
+  --bad: #ff829e;
+  --bad-soft: #4c293b;
+  --code-bg: #362847;
+  --hard: #e7bd70;
+  color-scheme: dark;
 }
 
-/* Midnight theme */
+/* Midnight - Deep navy */
 :root[data-theme="midnight"] {
   --bg: #101827;
   --surface: #19263a;
@@ -123,6 +126,7 @@
   --hard: #edc36b;
   color-scheme: dark;
 }
+
 
 /* Automatic dark mode when no theme is selected */
 @media (prefers-color-scheme: dark) {
