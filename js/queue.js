@@ -2,8 +2,8 @@
 
 const ui = { topic: "All", cur: null, pending: null, undo: null, ahead: 0 };
 
-// Flagged questions are hidden from every queue, count and stat.
-const live = q => !store.flagged[q.id];
+// Flagged questions (and fill-in-the-blank ones, when switched off) are hidden from every queue, count and stat.
+const live = q => !store.flagged[q.id] && (store.settings.blanks !== false || !isBlank(q));
 const pool = () => Q.filter(q => live(q) && (ui.topic === "All" || q.topic === ui.topic));
 
 function rollover(now) {
@@ -25,7 +25,7 @@ function buckets(list, now) {
 }
 
 function pickNext(now) {
-  if (ui.pending) { const q = ui.pending; ui.pending = null; return q; }
+  if (ui.pending) { const q = ui.pending; ui.pending = null; if (live(q)) return q; }
   const b = buckets(pool(), now);
   const due = q => store.cards[q.id].due;
   const byDue = (a, c) => due(a) - due(c) || a.rnd - c.rnd;

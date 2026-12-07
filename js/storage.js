@@ -4,7 +4,7 @@ const KEY = "cmsc416-srs-v1";
 const blank = () => ({
   cards: {},
   daily: { day: 0, new: 0, rev: 0, reps: 0, again: 0, extra: 0 },
-  settings: { newPerDay: 50, randomNew: false },
+  settings: { newPerDay: 50, randomNew: false, blanks: true },
   flagged: {},          // id -> { topic, q }  questions flagged for deletion
 });
 let store = blank();

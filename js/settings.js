@@ -11,6 +11,25 @@ function bindOptions() {
   });
   rInput.addEventListener("change", () => { store.settings.randomNew = rInput.checked; save(); show(); });
 
+  // button next to "Show/Hide Topics": turn fill-in-the-blank cards on or off
+  const bBtn = document.createElement("button");
+  bBtn.type = "button";
+  bBtn.id = "blankToggle";
+  bBtn.className = $("toggleChips").className;
+  const paintBlank = () => {
+    const on = store.settings.blanks !== false;
+    bBtn.textContent = on ? "Fill-in-the-blank: On" : "Fill-in-the-blank: Off";
+    bBtn.setAttribute("aria-pressed", String(on));
+    bBtn.title = on ? "Click to hide fill-in-the-blank cards" : "Click to show fill-in-the-blank cards";
+  };
+  bBtn.addEventListener("click", () => {
+    store.settings.blanks = store.settings.blanks === false;   // flip
+    ui.pending = null;
+    paintBlank(); save(); show();
+  });
+  $("toggleChips").insertAdjacentElement("afterend", bBtn);
+  paintBlank();
+
   $("exportBtn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(store)], { type: "application/json" });
     const a = document.createElement("a");
