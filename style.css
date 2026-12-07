@@ -317,3 +317,17 @@ display: none;
   border-radius: 8px;
   padding: 7px 12px;
 }
+/* ---- fill in the blank ---- */
+input.blank {
+  font: inherit; font-weight: 500; color: var(--fg); background: var(--surface);
+  border: none; border-bottom: 2px solid var(--accent); border-radius: 4px 4px 0 0;
+  padding: 1px 6px; margin: 2px 3px; max-width: 100%; vertical-align: baseline;
+}
+input.blank:focus { outline: none; background: var(--accent-soft); }
+input.blank:disabled { opacity: 1; -webkit-text-fill-color: var(--fg); }
+input.blank.right { background: var(--good-soft); border-bottom-color: var(--good); }
+input.blank.wrong { background: var(--bad-soft); border-bottom-color: var(--bad); }
+.blankrow { margin-bottom: 4px; }
+.blankrow input.blank { margin: 0; width: 100% !important; max-width: 32ch; }
+.accepted { font-weight: 600; color: var(--good); margin: 0 4px; white-space: nowrap; }
+.accepted.close { font-weight: 400; color: var(--muted); font-size: 0.88em; }
