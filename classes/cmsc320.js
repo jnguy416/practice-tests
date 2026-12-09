@@ -4,7 +4,7 @@
 // plus type: "blank" for fill-in-the-blank).
 // ============================================================
 
-addClass("cmsc320nlp", "CMSC 320 NLP", [
+addClass("cmsc320", "CMSC320", [
 
   // ---------------- Intro to NLP ----------------
   {
@@ -52,7 +52,7 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   },
   {
     topic: "Natural Language Processing",
-    q: "Which of the following are listed as potential challenges for NLP in the lecture? (Select all that apply.)",
+    q: "Which of the following are listed as potential challenges for NLP in the lecture?  ",
     options: [
       "Sentences can be ambiguous",
       "Not everyone uses the same grammar rules or spellings",
@@ -153,7 +153,7 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   },
   {
     topic: "Natural Language Processing",
-    q: "Which of the following are data-cleaning steps mentioned in lecture to handle variants like 'running', 'runnin', and 'monring'? (Select all that apply.)",
+    q: "Which of the following are data-cleaning steps mentioned in lecture to handle variants like 'running', 'runnin', and 'monring'?  ",
     options: [
       "Stemming / lemmatization",
       "Typo correction using nearest edit distance",
@@ -195,16 +195,16 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
       "The number of shared nonzero entries only",
     ],
     answer: "B",
-    why: "cos(theta) = (A . B) / (||A|| ||B||). Books on similar topics have smaller angles, hence higher cosine similarity.",
+    why: "cos(θ) = (A · B) / (‖A‖ ‖B‖). Books on similar topics have smaller angles, hence higher cosine similarity.",
   },
   {
     topic: "Natural Language Processing",
     q: "Which formula gives cosine similarity between vectors A and B?",
     options: [
-      "sum(A_i * B_i) / ( sqrt(sum A_i^2) * sqrt(sum B_i^2) )",
-      "sum(A_i - B_i)^2",
-      "sum(A_i + B_i) / n",
-      "sqrt(sum A_i^2) + sqrt(sum B_i^2)",
+      "Σ AᵢBᵢ / ( √(Σ Aᵢ²) · √(Σ Bᵢ²) )",
+      "Σ (Aᵢ − Bᵢ)²",
+      "Σ (Aᵢ + Bᵢ) / n",
+      "√(Σ Aᵢ²) + √(Σ Bᵢ²)",
     ],
     answer: "A",
     why: "The dot product divided by the product of the vector norms.",
@@ -240,12 +240,12 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
     q: "The TF-IDF weight of term t in document d is:",
     options: [
       "tf(t,d) + idf(t)",
-      "tf(t,d) x idf(t)",
-      "tf(t,d) / idf(t)",
-      "idf(t) - tf(t,d)",
+      "tf(t,d) × idf(t)",
+      "tf(t,d) ÷ idf(t)",
+      "idf(t) − tf(t,d)",
     ],
     answer: "B",
-    why: "w(t,d) = tf(t,d) x idf(t): term frequency multiplied by inverse document frequency.",
+    why: "w(t,d) = tf(t,d) × idf(t): term frequency multiplied by inverse document frequency.",
   },
   {
     topic: "Natural Language Processing",
@@ -264,14 +264,15 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
       "Neither; idf only depends on term frequency within a document",
     ],
     answer: "B",
-    why: "idf = log10(N / df). Smaller df means larger idf, so 'Romeo' is weighted much more heavily.",
+    why: "idf = log₁₀( N / df ). Smaller df means larger idf, so 'Romeo' is weighted much more heavily.",
   },
   {
     topic: "Natural Language Processing",
-    q: "With idf_t = log10(N / df_t), what is the idf of a word that appears in every document in the collection?",
+    q: "Using the idf formula below, what is the idf of a word that appears in every document in the collection?",
+    code: "idf(t) = log₁₀( N / dfₜ )",
     options: ["1", "N", "0", "Undefined"],
     answer: "C",
-    why: "N / df = 1, and log10(1) = 0. That's why 'good' (df = 37 of 37 plays) gets tf-idf 0 everywhere in the lecture's table.",
+    why: "N / df = 1, and log₁₀(1) = 0. That's why 'good' (df = 37 of 37 plays) gets tf-idf 0 everywhere in the lecture's table.",
   },
   {
     topic: "Natural Language Processing",
@@ -287,7 +288,8 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   },
   {
     topic: "Natural Language Processing",
-    q: "The lecture 'squashes' term frequency using tf = log(count(t, d) + 1). What is the purpose of the +1?",
+    q: "The lecture 'squashes' term frequency using the formula below. What is the purpose of the +1?",
+    code: "tf(t, d) = log( count(t, d) + 1 )",
     options: [
       "To make frequent words count more",
       "To avoid taking the log of zero when a term doesn't appear in the document",
@@ -307,7 +309,7 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
       "The edit distance between two words",
     ],
     answer: "A",
-    why: "PMI(w1, w2) = log [ p(w1, w2) / (p(w1) p(w2)) ]. It compares the joint probability to what independence would predict.",
+    why: "PMI(w₁, w₂) = log [ p(w₁, w₂) / ( p(w₁) · p(w₂) ) ]. It compares the joint probability to what independence would predict.",
   },
 
   // ---------------- Word vectors / embeddings motivation ----------------
@@ -349,7 +351,7 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   },
   {
     topic: "Natural Language Processing",
-    q: "Compared to TF-IDF vectors, the lecture says we'd prefer embeddings that are: (Select all that apply.)",
+    q: "Compared to TF-IDF vectors, the lecture says we'd prefer embeddings that are: ",
     options: [
       "Dense rather than sparse",
       "More meaningful than 'only mediocre' sparse embeddings",
@@ -407,7 +409,8 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   },
   {
     topic: "Natural Language Processing",
-    q: "The Skip-gram objective J(Theta) = -(1/T) * sum over t, sum over -m <= j <= m of log p(w_{t+j} | w_t) is minimized when:",
+    q: "The Skip-gram objective below is minimized when:",
+    code: "J(Θ) = −(1/T) Σₜ₌₁ᵀ Σ_{−m ≤ j ≤ m} log p(w_{t+j} | w_t)",
     options: [
       "The model assigns low probability to true context words",
       "The model assigns high probability to true context words given the center word",
@@ -427,11 +430,12 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
       "It computes the cosine similarity between two words",
     ],
     answer: "B",
-    why: "softmax(z)_i = e^{z_i} / sum_j e^{z_j}. Applied to the dot products u_w . v_c it gives p(o | c).",
+    why: "softmax(z)ᵢ = e^(zᵢ) / Σⱼ e^(zⱼ). Applied to the dot products u_w · v_c it gives p(o | c).",
   },
   {
     topic: "Natural Language Processing",
-    q: "In p(o|c) = exp(u_o . v_c) / sum_w exp(u_w . v_c), what are u and v?",
+    q: "In the formula below, what are u and v?",
+    code: "p(o | c) = exp(uₒ · v_c) / Σ_w exp(u_w · v_c)",
     options: [
       "u is the outer (context) word vector and v is the center word vector",
       "u is the document vector and v is the topic vector",
@@ -443,7 +447,7 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   },
   {
     topic: "Natural Language Processing",
-    q: "Which statements about the Skip-gram model are true according to the lecture notes? (Select all that apply.)",
+    q: "Which statements about the Skip-gram model are true according to the lecture notes?  ",
     options: [
       "It ignores the distance of a context word from the center word",
       "Each word has two embeddings: one as a center word and one as a context word",
@@ -482,7 +486,7 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
     topic: "Natural Language Processing",
     q: "How does window size affect which neighbors Word2Vec finds?",
     options: [
-      "Small windows (+/-2) find syntactically similar words in the same taxonomy; large windows (+/-5) find topically related words in the same semantic field",
+      "Small windows (±2) find syntactically similar words in the same taxonomy; large windows (±5) find topically related words in the same semantic field",
       "Small windows find related topics; large windows find syntactic variants",
       "Window size has no effect on neighbors",
       "Large windows only work for rare words",
@@ -506,29 +510,29 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   // ---------------- Analogies, history, bias ----------------
   {
     topic: "Natural Language Processing",
-    q: "Using the parallelogram method, 'king - man + woman' should be close to which word?",
+    q: "Using the parallelogram method, 'king − man + woman' should be close to which word?",
     options: ["prince", "queen", "emperor", "woman"],
     answer: "B",
-    why: "The vector offset man -> woman is applied to king, landing near queen.",
+    why: "The vector offset man → woman is applied to king, landing near queen.",
   },
   {
     topic: "Natural Language Processing",
     type: "blank",
-    q: "Using the parallelogram method, 'Paris - France + Italy' is close to ___.",
+    q: "Using the parallelogram method, 'Paris − France + Italy' is close to ___.",
     answer: ["Rome"],
-    why: "The country -> capital offset is roughly consistent across pairs.",
+    why: "The country → capital offset is roughly consistent across pairs.",
   },
   {
     topic: "Natural Language Processing",
     q: "For an analogy a : a* :: b : b*, the parallelogram method finds b* by:",
     options: [
-      "Searching for the word x closest to the vector (a* - a + b)",
+      "Searching for the word x closest to the vector (a* − a + b)",
       "Finding the word with the highest idf",
       "Averaging all word vectors",
       "Taking the word with the largest norm",
     ],
     answer: "A",
-    why: "b* = argmax over x of similarity(x, a* - a + b) (the slide writes this as a 'distance' with argmax, but the intent is the closest word).",
+    why: "b̂* = argmaxₓ similarity(x, a* − a + b) (the slide writes this as a 'distance' with argmax, but the intent is the closest word).",
   },
   {
     topic: "Natural Language Processing",
@@ -568,7 +572,7 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   },
   {
     topic: "Natural Language Processing",
-    q: "Garg et al. (2018) used historical embeddings to study stereotypes. Which finding is reported in lecture? (Select all that apply.)",
+    q: "Garg et al. (2018) used historical embeddings to study stereotypes. Which finding is reported in lecture?  ",
     options: [
       "Embeddings for competence adjectives (smart, wise, logical) were biased toward men, with the bias slowly decreasing 1960-1990",
       "Dehumanizing adjectives (barbaric, monstrous, bizarre) were biased toward Asians in the 1930s, decreasing over the 20th century",
@@ -581,7 +585,7 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
   },
   {
     topic: "Natural Language Processing",
-    q: "According to the conclusions slide, which of the following are true of word embeddings? (Select all that apply.)",
+    q: "According to the conclusions slide, which of the following are true of word embeddings?  ",
     options: [
       "They are the core of many modern NLP technologies, especially when you can't just run an LLM",
       "They can be custom trained or tuned for specific domains",
@@ -592,5 +596,556 @@ addClass("cmsc320nlp", "CMSC 320 NLP", [
     multi: true,
     why: "The lecture's conclusions list these three points; nothing restricts embeddings to English.",
   },
+  {
+    topic: "Modern AI",
+    q: "In the lecture's 'AI ecosystem by layer', which layer includes Nvidia and other chip designers along with TSMC and other manufacturers?",
+    options: [
+      "Frontier model laboratories",
+      "Open-weight ecosystems",
+      "Cloud and product platforms",
+      "Compute and manufacturing",
+    ],
+    answer: "D",
+    why: "The bottom layer of the ecosystem is compute and manufacturing: chip designers (e.g., Nvidia) and fabricators (e.g., TSMC).",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which of the following are listed as open-weight ecosystems on the slide? (Select all that apply.)",
+    options: [
+      "Meta/Llama",
+      "Microsoft Azure",
+      "Mistral",
+      "DeepSeek",
+    ],
+    answer: "ACD",
+    multi: true,
+    why: "Meta/Llama, Mistral, Qwen, and DeepSeek are listed as open-weight ecosystems. Microsoft Azure belongs to the cloud and product platforms layer.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which of the following can open weights provide? (Select all that apply.)",
+    options: [
+      "Local or private deployment",
+      "The full training data",
+      "Fine-tuning and inspection",
+      "Greater control over cost and infrastructure",
+    ],
+    answer: "ACD",
+    multi: true,
+    why: "Open weights enable local/private deployment, fine-tuning and inspection, more control over cost and infrastructure, and a broad developer ecosystem. Training data is something they may not provide.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which of the following might an open-weight release NOT provide? (Select all that apply.)",
+    options: [
+      "Training data",
+      "Training code and compute details",
+      "A permissive commercial license",
+      "Full reproducibility or transparency",
+    ],
+    answer: "ABCD",
+    multi: true,
+    why: "All four are listed under 'what they may not provide.' Having the weights does not guarantee any of them.",
+  },
+  {
+    topic: "Modern AI",
+    type: "blank",
+    q: "The lecture summarizes: open weights ≠ open source ≠ ___ development.",
+    answer: ["transparent"],
+    why: "Releasing weights is not the same as releasing source, and neither guarantees transparent development.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which of the following is NOT one of the benchmark categories listed in lecture?",
+    options: [
+      "Coding",
+      "Safety",
+      "Domain-specific knowledge such as law and finance",
+      "Training cost in dollars",
+    ],
+    answer: "D",
+    why: "The listed categories are language skills, math problem-solving, coding, conversation, safety, and domain-specific knowledge.",
+  },
+  {
+    topic: "Modern AI",
+    q: "A benchmark that checks whether a model avoids harmful responses and resists manipulation falls under which category?",
+    options: ["Conversation", "Safety", "Math", "Language skills"],
+    answer: "B",
+    why: "The safety benchmark category tests whether models avoid harmful responses and resist manipulation.",
+  },
 
+  // ---------------- Making a Chatbot ----------------
+  {
+    topic: "Modern AI",
+    q: "What is the correct order of the full steps for making a chatbot?",
+    options: [
+      "Supervised fine-tuning, pretraining, RLHF, deployment",
+      "Pretraining, supervised fine-tuning, RLHF, deployment",
+      "Pretraining, RLHF, supervised fine-tuning, deployment",
+      "RLHF, pretraining, supervised fine-tuning, deployment",
+    ],
+    answer: "B",
+    why: "Pretraining gives a base language model, supervised fine-tuning teaches the chat format, RLHF refines behavior with human preferences, then the model is deployed.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Pretraining a model by predicting the next token produces which kind of architecture?",
+    options: ["Encoder", "Decoder", "Encoder-decoder", "Reward model"],
+    answer: "B",
+    why: "Next-token prediction: decoder. Missing-token prediction: encoder. Missing token then next token: encoder-decoder.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Pretraining by predicting a missing token (rather than the next one) corresponds to which architecture?",
+    options: ["Decoder", "Encoder", "Encoder-decoder", "Reward model"],
+    answer: "B",
+    why: "Encoder models are pretrained to fill in a missing token.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which pretraining objective corresponds to an encoder-decoder model?",
+    options: [
+      "Predict the next token only",
+      "Predict a missing token only",
+      "Predict a missing token, then the next token",
+      "Predict which of two responses a user prefers",
+    ],
+    answer: "C",
+    why: "Encoder-decoder pretraining combines the two: missing token first, then next token.",
+  },
+  {
+    topic: "Modern AI",
+    q: "How does supervised fine-tuning (SFT) differ from pretraining, according to the lecture?",
+    options: [
+      "It uses a completely different learning algorithm",
+      "It's the same process, except the model is given conversations that include assistant replies",
+      "It trains a separate reward model",
+      "It removes the need for any training data",
+    ],
+    answer: "B",
+    why: "'Same process, except we provide it conversations with assistant replies,' with roles such as User and Assistant.",
+  },
+  {
+    topic: "Modern AI",
+    q: "In the SFT example, the user asks whether August revenue falling from $50,000 to $40,000 means they lost money. What does the example assistant reply do?",
+    options: [
+      "Says yes, the company lost money",
+      "Says no, the company did not lose money",
+      "Notes that revenue fell by $10,000 but that doesn't determine a loss, and asks about expenses",
+      "Refuses to answer",
+    ],
+    answer: "C",
+    why: "Revenue alone doesn't tell you about profit, so the ideal assistant response asks for the missing information (August expenses).",
+  },
+  {
+    topic: "Modern AI",
+    q: "What is the reward model trained to do in RLHF?",
+    options: [
+      "Generate chatbot responses",
+      "Given two possible responses, predict which one the user likes better",
+      "Tokenize the user's input",
+      "Compress the base model's weights",
+    ],
+    answer: "B",
+    why: "The reward model is trained on human preference comparisons between two responses.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Describe the RLHF loop after the reward model is trained:",
+    options: [
+      "The reward model writes responses and the chatbot scores them",
+      "The chatbot produces responses, the reward model scores them, and fine-tuning pushes the chatbot toward higher-scoring responses",
+      "Humans rewrite every response by hand",
+      "The reward model is deployed to users instead of the chatbot",
+    ],
+    answer: "B",
+    why: "The chatbot generates, the reward model scores, and additional fine-tuning weights updates toward better-scoring responses.",
+  },
+  {
+    topic: "Modern AI",
+    type: "blank",
+    q: "RLHF stands for reinforcement learning from ___ feedback.",
+    answer: ["human"],
+    why: "Human preference judgments train the reward model that guides the chatbot.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Why do LLMs need a system prompt? Consider asking a raw text generator the next token after 'Should food be moldy?'",
+    options: [
+      "It would likely continue the text like a forum post (e.g., someone asking whether to eat moldy bread) instead of answering the question",
+      "It would refuse to generate any text",
+      "It would always answer correctly without help",
+      "It would translate the question into another language",
+    ],
+    answer: "A",
+    why: "A pure next-token predictor continues text in whatever style is likely. The system prompt frames the model as an assistant that answers.",
+  },
+
+  // ---------------- Alignment ----------------
+  {
+    topic: "Modern AI",
+    q: "Which best defines AI alignment?",
+    options: [
+      "Making models as large as possible",
+      "The branch of science concerned with making sure AIs do what humans want",
+      "Making sure all models are open source",
+      "Aligning the tokenizer with the training data",
+    ],
+    answer: "B",
+    why: "Alignment is about ensuring AI systems do what humans want.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which concerns does the lecture list under alignment? (Select all that apply.)",
+    options: [
+      "Not making stuff up",
+      "Not providing meth recipes",
+      "Not killing everyone on the planet",
+      "Maximizing the number of parameters",
+    ],
+    answer: "ABC",
+    multi: true,
+    why: "Alignment spans everyday issues (hallucination, harmful instructions) up to catastrophic risk.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which question captures outer alignment?",
+    options: [
+      "Aligned according to whom: the user, the owner, or the public?",
+      "Has the model learned the training objective correctly?",
+      "How many GPUs are needed to train the model?",
+      "Does the model run quickly?",
+    ],
+    answer: "A",
+    why: "Outer alignment asks what rules or values an extremely powerful AI should follow, and who decides.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which question captures inner alignment?",
+    options: [
+      "Whose values should the AI follow?",
+      "Have we successfully communicated what humans want to the model?",
+      "Which company should build the AI?",
+      "Is the model open weight?",
+    ],
+    answer: "B",
+    why: "Inner alignment is about whether the intended goals actually got transferred into the trained model.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Why is inner alignment hard, according to the lecture?",
+    options: [
+      "Models understand instructions perfectly but ignore them",
+      "Models don't take orders; they see examples and reinforce in the direction of the right answer",
+      "Humans never agree on anything",
+      "Models can't be trained on examples",
+    ],
+    answer: "B",
+    why: "We can't simply tell a model what we want. Training only shows examples, so the model may learn something different from what we intended.",
+  },
+  {
+    topic: "Modern AI",
+    q: "'A delivery agent optimizes speed but damages packages' is an example of which alignment failure?",
+    options: [
+      "Specification failure",
+      "Generalization failure",
+      "Security failure",
+      "Deployment failure",
+    ],
+    answer: "A",
+    why: "The measured objective (speed) omits something important (package condition).",
+  },
+  {
+    topic: "Modern AI",
+    q: "'A model follows policy in tests but not in a new language' is an example of which alignment failure?",
+    options: [
+      "Specification failure",
+      "Generalization failure",
+      "Security failure",
+      "Deployment failure",
+    ],
+    answer: "B",
+    why: "Generalization failure: behavior changes in unfamiliar situations.",
+  },
+  {
+    topic: "Modern AI",
+    q: "'A retrieved document injects malicious instructions' is an example of which alignment failure?",
+    options: [
+      "Specification failure",
+      "Generalization failure",
+      "Security failure",
+      "Deployment failure",
+    ],
+    answer: "C",
+    why: "Security failure: an attacker redirects the system (here via prompt injection through retrieved content).",
+  },
+  {
+    topic: "Modern AI",
+    q: "'An opaque score determines access without appeal' is an example of which alignment failure?",
+    options: [
+      "Specification failure",
+      "Generalization failure",
+      "Security failure",
+      "Deployment failure",
+    ],
+    answer: "D",
+    why: "Deployment failure: the surrounding institution uses the system poorly.",
+  },
+  {
+    topic: "Modern AI",
+    q: "In the reward hacking example, the intended goal is 'deliver packages quickly and safely,' the measured reward is 'short delivery time,' and the learned behavior is:",
+    options: [
+      "Delivering packages carefully",
+      "Throwing packages over fences",
+      "Refusing to deliver packages",
+      "Delivering packages more slowly",
+    ],
+    answer: "B",
+    why: "The system maximizes the measured proxy (speed) without achieving the real goal (safe delivery).",
+  },
+  {
+    topic: "Modern AI",
+    type: "blank",
+    q: "Reward hacking happens because optimizers exploit gaps between a ___ and the real objective.",
+    answer: ["proxy"],
+    why: "The measured reward is only a proxy for what we actually want.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which statement from the reward hacking slide is correct?",
+    options: [
+      "Better performance on the reward guarantees better real-world outcomes",
+      "Better performance on the reward does not guarantee better outcomes",
+      "Reward hacking only occurs in small models",
+      "Reward hacking disappears with more data",
+    ],
+    answer: "B",
+    why: "If the reward is an imperfect proxy, optimizing it harder can make real outcomes worse.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which two subgoals does the lecture say are implied by almost any stable set of goals? (Select all that apply.)",
+    options: [
+      "'Do not change my goals' (value preservation)",
+      "'Survive long enough to achieve my goals'",
+      "'Always obey the nearest human'",
+      "'Minimize my own compute use'",
+    ],
+    answer: "AB",
+    multi: true,
+    why: "Value preservation and self-preservation emerge as instrumental subgoals (instrumental convergence) because they help achieve nearly any goal.",
+  },
+
+  // ---------------- Fine-tuning ----------------
+  {
+    topic: "Modern AI",
+    q: "Which options does 'Step Zero' suggest trying before fine-tuning? (Select all that apply.)",
+    options: [
+      "Include context in the system prompt",
+      "Train a new foundation model from scratch",
+      "Train a weaker classifier such as logistic regression + TF-IDF",
+      "Give an existing LLM access to your process documents",
+    ],
+    answer: "ACD",
+    multi: true,
+    why: "Fine-tuning is often unnecessary. Cheaper alternatives are prompting with context, a simple classifier, or giving an existing LLM your documents.",
+  },
+  {
+    topic: "Modern AI",
+    q: "When building a fine-tuning dataset, the lecture stresses that examples should:",
+    options: [
+      "All have the same label",
+      "Disambiguate cases that are similar but have different labels",
+      "Be as short as possible",
+      "Avoid system prompts",
+    ],
+    answer: "B",
+    why: "Close pairs with different labels (e.g., a billing problem vs. an account problem) teach the model where the boundary is.",
+  },
+  {
+    topic: "Modern AI",
+    q: "In the ticket-routing training example, which message role contains the desired output (e.g., BILLING)?",
+    options: ["system", "user", "assistant", "developer"],
+    answer: "C",
+    why: "The system message gives the instruction, the user message is the input ticket, and the assistant message is the target label the model should produce.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which are the two practical routes to training mentioned in lecture?",
+    options: [
+      "A managed training service, or configuring tokenizer/chat template/trainer/adapter for an open-weight model",
+      "Training from scratch, or copying another company's weights without permission",
+      "Prompt engineering or chain-of-thought",
+      "Pretraining or deployment",
+    ],
+    answer: "A",
+    why: "With a managed service you pick a supported base model and supply data; with an open-weight model you configure the pieces yourself.",
+  },
+  {
+    topic: "Modern AI",
+    q: "What is the key difference between full fine-tuning and LoRA?",
+    options: [
+      "Full fine-tuning updates all the model's weights; LoRA freezes the original weights and trains small additional matrices",
+      "LoRA updates all weights; full fine-tuning freezes them",
+      "LoRA requires no data",
+      "Full fine-tuning only works on open-source code",
+    ],
+    answer: "A",
+    why: "LoRA trains small adapter matrices that modify selected layers. The adapter can be saved and served with the matching base model.",
+  },
+  {
+    topic: "Modern AI",
+    q: "What is the tradeoff of full fine-tuning compared to LoRA?",
+    options: [
+      "It gives the optimizer more freedom but needs more training memory and storage",
+      "It uses less memory but is less flexible",
+      "It cannot be evaluated",
+      "It is only possible with managed services",
+    ],
+    answer: "A",
+    why: "Updating every weight is more expressive but costs more memory and storage than training small adapters.",
+  },
+  {
+    topic: "Modern AI",
+    type: "blank",
+    q: "QLoRA further reduces training memory by keeping the frozen base model in a ___-precision representation.",
+    answer: ["low"],
+    why: "Quantizing the frozen base model to low precision saves memory while the adapter is trained.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Match the hyperparameter to its meaning: 'how many passes through the data.'",
+    options: [
+      "Learning rate",
+      "Epochs",
+      "Maximum sequence length",
+      "Batch size of the reward model",
+    ],
+    answer: "B",
+    why: "Learning rate = how large each update is; epochs = number of passes through the data; maximum sequence length = what actually fits.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which hyperparameter controls how large each weight update is?",
+    options: [
+      "Learning rate",
+      "Epochs",
+      "Maximum sequence length",
+      "Adapter name",
+    ],
+    answer: "A",
+    why: "The learning rate sets the step size of each update.",
+  },
+  {
+    topic: "Modern AI",
+    q: "For a first fine-tuning experiment, what does the lecture recommend?",
+    options: [
+      "Tune every setting from scratch",
+      "Start with the trainer's recommended settings and pay attention to learning rate, epochs, and maximum sequence length",
+      "Use the largest possible learning rate",
+      "Skip validation data",
+    ],
+    answer: "B",
+    why: "Defaults are a reasonable starting point; the three key knobs to watch are learning rate, epochs, and maximum sequence length.",
+  },
+  {
+    topic: "Modern AI",
+    q: "How should you test a fine-tuned model?",
+    options: [
+      "Only on the training examples",
+      "Compare against the existing model and a simple baseline, starting in shadow mode alongside your existing system",
+      "Deploy it to all users immediately",
+      "Don't test; fine-tuning always helps",
+    ],
+    answer: "B",
+    why: "Baselines show whether fine-tuning is actually worth it, and shadow mode lets you compare with the current system before relying on the new one.",
+  },
+
+  // ---------------- Prompting ----------------
+  {
+    topic: "Modern AI",
+    q: "Which are the four prompt components listed in lecture? (Select all that apply.)",
+    options: [
+      "Instruction",
+      "Temperature",
+      "Context",
+      "Input data",
+      "Output indicator",
+    ],
+    answer: "ACDE",
+    multi: true,
+    why: "Instruction (the task), context (extra information), input data (the question of interest), and output indicator (the type or format of the output).",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which prompt component specifies the type or format of the output?",
+    options: [
+      "Instruction",
+      "Context",
+      "Input data",
+      "Output indicator",
+    ],
+    answer: "D",
+    why: "The output indicator tells the model what form the answer should take (e.g., 'Return only ACCOUNT, BILLING, NETWORK, or HUMAN_REVIEW').",
+  },
+  {
+    topic: "Modern AI",
+    q: "Prompt engineering is best described as:",
+    options: [
+      "Retraining the model on new data",
+      "The art of creating prompts that produce more accurate and useful answers",
+      "Compressing models",
+      "Building reward models",
+    ],
+    answer: "B",
+    why: "Good prompts can dramatically affect performance without changing the model's weights.",
+  },
+  {
+    topic: "Modern AI",
+    q: "The GeoGuessr example prompt tells the model about its own typical weaknesses (such as prematurely narrowing on one possibility). Why include this?",
+    options: [
+      "To steer the model away from known failure modes and toward a more careful procedure",
+      "To make the prompt shorter",
+      "To remove the need for an instruction",
+      "To give the model more parameters",
+    ],
+    answer: "A",
+    why: "The prompt gives context and a step-by-step protocol (several hypotheses, deliberate disproof, verification) targeting mistakes the model tends to make.",
+  },
+  {
+    topic: "Modern AI",
+    q: "What does chain-of-thought prompting do?",
+    options: [
+      "Asks the model to show its thought process, which tends to give better results",
+      "Forces the model to answer in one word",
+      "Chains multiple models together at deployment",
+      "Removes the system prompt",
+    ],
+    answer: "A",
+    why: "Asking the model to reason step by step is an important prompt-engineering trick.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Why does chain-of-thought prompting work, according to the lecture?",
+    options: [
+      "The model breaks the problem into sub-problems; each is easier to get right, so a correct overall answer becomes more likely",
+      "The model looks up the answer in a database",
+      "The model is retrained on the fly",
+      "The model gets more parameters",
+    ],
+    answer: "A",
+    why: "Decomposition makes each step easier, and the most likely result of getting many sub-problems right is a correct final answer.",
+  },
+  {
+    topic: "Modern AI",
+    q: "Which statement about chain-of-thought output is consistent with the lecture?",
+    options: [
+      "It is the LLM explaining its thought process the same way a human would understand it",
+      "It is not necessarily the LLM explaining its thought process the way a human would",
+      "It proves the model is conscious",
+      "It always reveals the model's true internal computation",
+    ],
+    answer: "B",
+    why: "The lecture explicitly cautions that this is not the LLM explaining its reasoning the way a human would.",
+  },
 ]);
