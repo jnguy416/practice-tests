@@ -113,7 +113,7 @@ function ensureFlagPanel() {
   p.id = "flagPanel";
   p.innerHTML = `
     <summary>Flagged for deletion <span id="flagCount"></span></summary>
-    <p class="hint">These cards are hidden from studying. To delete them for good, remove them from questions.js (search for the text below).</p>
+    <p class="hint">These cards are hidden from studying. To delete them for good, remove them from ${esc(CLASS.file || "the class file")} (search for the text below).</p>
     <div id="flagList"></div>
     <div class="row">
       <button type="button" id="flagCopy">Copy list</button>
@@ -129,7 +129,7 @@ function ensureFlagPanel() {
     catch (e) {   // clipboard blocked: download a text file instead
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
-      a.download = "flagged-questions.txt";
+      a.download = CLASS.id + "-flagged-questions.txt";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }

@@ -31,10 +31,10 @@ function bindOptions() {
   paintBlank();
 
   $("exportBtn").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(store)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ ...store, cls: CLASS.id })], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "cmsc416-progress.json";
+    a.download = CLASS.id + "-progress.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
@@ -46,6 +46,10 @@ function bindOptions() {
     try {
       const o = JSON.parse(await f.text());
       if (!o || typeof o.cards !== "object") throw new Error("bad file");
+      if (o.cls && o.cls !== CLASS.id) {
+        const other = (CLASSES.find(c => c.id === o.cls) || { name: o.cls }).name;
+        if (!confirm(`This backup is for ${other}, but you have ${CLASS.name} open. Import it into ${CLASS.name} anyway?`)) return;
+      }
       store = {
         cards: o.cards,
         daily: { ...blank().daily, ...(o.daily || {}) },
@@ -62,7 +66,7 @@ function bindOptions() {
     }
   });
   $("resetBtn").addEventListener("click", () => {
-    if (!confirm("Erase all saved progress for every card? This cannot be undone.")) return;
+    if (!confirm(`Erase all saved progress for every ${CLASS.name} card? Other classes are not affected. This cannot be undone.`)) return;
     const keep = store.settings, keepFlags = store.flagged;   // reset progress, not settings or flags
     store = blank();
     store.settings = keep;

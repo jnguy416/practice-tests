@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CMSC416 Flashcards</title>
+<title>Flashcards</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,8 +11,12 @@
 
 <main class="wrap">
   <header>
-    <h1>CMSC416 Flashcards</h1>
+    <h1 id="title">Flashcards</h1>
     <p id="intro"></p>
+    <div class="row" id="classRow" hidden>
+      <label for="classSelect">Class</label>
+      <select id="classSelect"></select>
+    </div>
   </header>
 
   <div class="warn" id="warn" hidden>
@@ -72,7 +76,13 @@
   </details>
 </main>
 
-<!-- Questions live in questions.js. The app is split across js/:
+<!-- Each class has its own questions file in classes/.
+     TO ADD A CLASS: copy classes/_template.js, then add its script tag below
+     with the other class files. The first class listed opens by default.
+
+     The app is split across js/:
+       classes                          registry (must come before class files)
+       pick-class                       picks the class (must come after them)
        util, blank, scheduler, storage  helpers with no UI
        cards                            builds cards from questions.js
        queue                            picks the next card
@@ -80,8 +90,15 @@
        settings, controls               options panel, themes, keyboard
        main                             startup (must stay last)
      Order matters: later files use things defined in earlier ones. -->
-<script src="questions.js"></script>
+<script src="js/classes.js"></script>
+
+<!-- class files: one line per class -->
+<script src="classes/cmsc416.js"></script>
+<script src="classes/cmsc320.js"></script>
+<!-- <script src="classes/cmsc420.js"></script> -->
+
 <script src="js/util.js"></script>
+<script src="js/pick-class.js"></script>
 <script src="js/blank.js"></script>
 <script src="js/scheduler.js"></script>
 <script src="js/storage.js"></script>

@@ -1,6 +1,6 @@
 // Saved progress in this browser's localStorage.
 
-const KEY = "cmsc416-srs-v1";
+const KEY = CLASS.id + "-srs-v1";   // each class has its own saved progress
 const blank = () => ({
   cards: {},
   daily: { day: 0, new: 0, rev: 0, reps: 0, again: 0, extra: 0 },

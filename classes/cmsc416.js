@@ -1,4 +1,8 @@
 // ============================================================
+// CMSC416 questions.
+// addClass(id, name, [...]): id is used for saved progress, so don't change it
+// once you've started studying (it would start you over). The name can change.
+//
 // HOW TO ADD A QUESTION
 // Copy any block below and paste it into the list. Fields:
 //   topic   : group name (new names automatically get a filter chip)
@@ -13,7 +17,7 @@
 // Use `backticks` in text for inline code. Mind the commas.
 // ============================================================
 
-const QUESTIONS = [
+addClass("cmsc416", "CMSC416", [
 
     // ---- Basics ----
     {
@@ -5696,5 +5700,4 @@ const QUESTIONS = [
     answer: ["archiving", "archival", "archive", "storing archives", "long-term storage"],
     why: "A robotic arm fetches the right tape.",
   },
-];
-  
+]);

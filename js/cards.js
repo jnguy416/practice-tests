@@ -1,4 +1,4 @@
-// Turns QUESTIONS (questions.js) into study cards: shuffles choices and gives
+// Turns QUESTIONS (the current class's file in classes/) into study cards: shuffles choices and gives
 // each card a stable id from its text, so saved progress survives edits elsewhere.
 
 const seen = {};

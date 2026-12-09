@@ -290,6 +290,8 @@ button.danger { color: var(--bad); border-color: var(--bad); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-top: 14px; }
 .panel summary { cursor: pointer; font-weight: 500; }
 .panel .hint { margin: 12px 0 0; }
+#classRow[hidden] { display: none; }
+#classRow label { font-weight: 500; }
 
 .stackbar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--code-bg); margin: 12px 0; }
 .stackbar i { display: block; height: 100%; }
@@ -309,7 +311,7 @@ cursor: pointer;
 display: none;
 }
 
-#themeSelect {
+#themeSelect, #classSelect {
   font: inherit;
   color: var(--fg);
   background: var(--surface);

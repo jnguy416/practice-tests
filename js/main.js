@@ -1,5 +1,7 @@
 // Startup. Loaded last, after every other file.
 
+bindClassPicker();
+
 $("intro").textContent =
   `Cards you struggle with return sooner. ` +
   `${Q.length} cards in total. Progress is saved in this browser.`;
