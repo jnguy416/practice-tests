@@ -77,17 +77,17 @@ function renderCard(q, c, kind) {
 }
 
 function renderBlankCard(q, label) {
-  const width = list => Math.min(30, Math.max(8, ...list.map(s => String(s).length + 2)));
+  // No typing: each blank is a placeholder; think of the answer, then press Show answer.
   let k = 0;
-  const input = () => {
+  const slot = () => {
     const i = k++;
-    return `<input type="text" class="blank" data-b="${i}" autocomplete="off" autocapitalize="off"
-      spellcheck="false" aria-label="Blank ${i + 1}" style="width:${width(q.blanks[i] || ["x"])}ch">`;
+    return `<span class="blank-slot" data-b="${i}" aria-label="Blank ${i + 1}"
+      style="color:var(--accent, #d9480f);font-weight:700">[...]</span>`;
   };
   let text = inlineCode(q.q);
   const hasBlank = BLANK_RE.test(q.q);
   BLANK_RE.lastIndex = 0;
-  text = hasBlank ? text.replace(BLANK_RE, input) : text;
+  text = hasBlank ? text.replace(BLANK_RE, slot) : text;
 
   const card = document.createElement("section");
   card.className = "q";
@@ -96,15 +96,15 @@ function renderBlankCard(q, label) {
     <div class="meta">
       <span class="tag">${esc(q.topic)}</span>
       <span class="status">${esc(label)}</span>
-      <span class="mode">Fill in the blank</span>
+      <span class="mode">Fill in the blank (think it through)</span>
       ${FLAG_BTN}
     </div>
     <p class="qt">${text}</p>
     ${q.code ? `<pre class="code">${esc(q.code)}</pre>` : ""}
-    ${hasBlank ? "" : `<div class="blankrow">${input()}</div>`}
+    ${hasBlank ? "" : `<div class="blankrow">${slot()}</div>`}
     <div class="act" id="act">
-      <button class="primary" type="button" id="showBtn">Check</button>
-      <span class="hint">Type your answer. Enter = check.</span>
+      <button class="primary" type="button" id="showBtn">Show answer</button>
+      <span class="hint">Answer in your head. Space = show answer.</span>
     </div>`;
   card.querySelector("#showBtn").addEventListener("click", reveal);
   card.querySelector("#flagBtn").addEventListener("click", flagCurrent);
@@ -112,7 +112,4 @@ function renderBlankCard(q, label) {
   const stage = $("stage");
   stage.innerHTML = "";
   stage.appendChild(card);
-  // focus after the current key event finishes, so the rating key doesn't land in the box
-  if (matchMedia("(pointer: fine)").matches)
-    setTimeout(() => { const i = card.querySelector("input.blank"); if (i && !i.disabled) i.focus({ preventScroll: true }); }, 0);
-}
+} 

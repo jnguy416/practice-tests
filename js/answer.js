@@ -1,24 +1,13 @@
 // Checking an answer, rating it (Again/Hard/Good/Easy) and undo.
 
 function gradeBlanks(card, q) {
-  const inputs = [...card.querySelectorAll("input.blank")];
-  let picked = false, ok = true;
-  if (card.contains(document.activeElement)) document.activeElement.blur();
-  inputs.forEach((inp, i) => {
-    const typed = inp.value.trim(), accepted = q.blanks[i] || [];
-    if (typed) picked = true;
-    const m = matchBlank(typed, accepted);
-    if (!m) ok = false;
-    inp.disabled = true;
-    inp.classList.add(m ? "right" : "wrong");
-    if (m !== "exact") {
-      const note = document.createElement("span");
-      note.className = "accepted " + (m ? "close" : "");
-      note.textContent = m ? `(spelled: ${accepted[0]})` : (typed ? "→ " : "") + accepted[0];
-      inp.after(note);
-    }
+  // Nothing is typed: fill each blank with its answer and let the user rate themselves.
+  card.querySelectorAll(".blank-slot").forEach((el, i) => {
+    const accepted = q.blanks[i] || [];
+    el.textContent = accepted[0] || "";
+    el.style.color = "var(--good, #2a7)";
   });
-  return { picked, ok };
+  return { picked: false, ok: false };
 }
 
 function reveal() {
