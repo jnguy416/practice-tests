@@ -178,18 +178,6 @@ addClass("cmsc416", "CMSC416", [
       },
       {
         topic: "Basics",
-        q: "Which supercomputer at LLNL is pictured on the 'Large supercomputers' slide?",
-        options: [
-          "El Capitan",
-          "Frontier",
-          "Zaratan",
-          "Perlmutter",
-        ],
-        answer: "A",
-        why: "The slide shows El Capitan at LLNL, in the context of the Top500 list.",
-      },
-      {
-        topic: "Basics",
         q: "How does the lecture describe a parallel architecture?",
         options: [
           "A set of nodes or processing elements connected by a network",
@@ -1366,18 +1354,6 @@ addClass("cmsc416", "CMSC416", [
       },
       {
         topic: "Perf issues",
-        q: "The 'Case of the Missing Supercomputer Performance' paper studied noise on which machine?",
-        options: [
-          "ASCI Q with 8,192 processors",
-          "El Capitan",
-          "Zaratan",
-          "Cori with 128 nodes",
-        ],
-        answer: "A",
-        why: "The paper is about achieving optimal performance on the 8,192 processors of ASCI Q.",
-      },
-      {
-        topic: "Perf issues",
         q: "In the LogGP diagram of two barriers with process 4 delayed (P = 8), what is the effect of the delay?",
         options: [
           "The delay on one process propagates and holds up the others at the barrier",
@@ -1720,18 +1696,6 @@ addClass("cmsc416", "CMSC416", [
         ],
         answer: "B",
         why: "For correctness, elements in A must not be written before they are read in the same timestep/iteration.",
-      },
-      {
-        topic: "Stencil",
-        q: "In the 2D 5-point stencil code, the sum of five values is multiplied by 0.2. Why?",
-        options: [
-          "It averages the five points (divides by 5)",
-          "It is the time step size",
-          "It is the number of processes",
-          "It removes ghost cells",
-        ],
-        answer: "A",
-        why: "The update is the sum of the cell and its four neighbors divided by 5, which is the same as multiplying by 0.2.",
       },
       {
         topic: "Stencil",
@@ -3641,18 +3605,6 @@ addClass("cmsc416", "CMSC416", [
     ],
     answer: "B",
     why: "⌊s/2⌋ = 5. (The 1D mesh would be s − 1 = 9.)",
-  },
-  {
-    topic: "Networks",
-    q: "A mesh network has 1024 switches with 2 nodes per switch. What is the maximum number of nodes?",
-    options: [
-      "1024",
-      "2048",
-      "512",
-      "4096",
-    ],
-    answer: "B",
-    why: "Maximum nodes = c × s = 2 × 1024 = 2048.",
   },
   {
     topic: "Networks",
